@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <title>Draft NBA - Mon 5 Majeur</title>
+    <meta charset="utf-8" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon-js.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>🏀 Draft NBA : Ton 5 Majeur</h1>
+      <p id="explication">
+        Recherche tes joueurs favoris<br />
+        Clique sur un joueur pour voir ses stats et l'ajouter à ton <strong>5 Majeur</strong>. Attention, tu ne peux avoir que 5 joueurs max !
+      </p>
+    </header>
+    <hr />
+
+    <main id="conteneur">
+      <section id="section-recherche">
+        <div id="bloc-recherche">
+          <input id="input-recherche" type="text" list="suggestions-joueurs" placeholder="Ex: LeBron, Curry..." autocomplete="off" />
+            <datalist id="suggestions-joueurs"></datalist>
+          <button id="btn-recherche" type="button" class="btn_clicable" title="Lancer la recherche">
+            <img src="images/loupe.svg" alt="Loupe" width="22" />
+          </button>
+
+          <button id="btn-favoris" type="button" disabled title="Ajouter au 5 majeur">
+            <img src="images/etoile-vide.svg" alt="Etoile" width="22" />
+          </button>
+        </div>
+
+        <div id="bloc-gif-attente">
+          <img src="images/attente-ajax.gif" alt="Chargement..." width="50" />
+        </div>
+        
+        <div id="bloc-resultats"></div>
+      </section>
+
+      <section id="section-separation"></section>
+
+      <section id="section-favoris">
+        <h2>⭐ Mon 5 Majeur</h2>
+        <p>Clique sur un joueur pour le rechercher :</p>
+        <div id="terrain-basket"></div>
+      </section>
+
+      <div id="modal-joueur" style="display: none;">
+        <div class="vignette">
+          <span id="fermer-modal" title="Fermer">&times;</span>
+          <img id="vig-photo" src="" alt="Photo du joueur">
+          <h3 id="vig-nom">Nom</h3>
+          <p class="vig-info">🏀 Équipe : <span id="vig-equipe"></span></p>
+          <p class="vig-info">📍 Poste : <span id="vig-poste"></span></p>
+          <p class="vig-info">🎂 Naissance : <span id="vig-naissance"></span></p>
+          
+          <div id="choix-poste-container" style="margin: 15px 0; text-align: left; background: #252525; padding: 10px; border-radius: 5px;">
+              <label for="vig-select-poste" style="font-weight: bold; color: var(--main-orange); display: block; margin-bottom: 5px;">Définir son poste :</label>
+              <select id="vig-select-poste" style="width: 100%; padding: 8px; border-radius: 5px; background: #333; color: white; border: 1px solid var(--main-orange);">
+                  <option value="Meneur">Meneur (PG)</option>
+                  <option value="Arrière">Arrière (SG)</option>
+                  <option value="Ailier">Ailier (SF)</option>
+                  <option value="Ailier-fort">Ailier-fort (PF)</option>
+                  <option value="Pivot">Pivot (C)</option>
+              </select>
+          </div>
+
+          <button id="btn-add-5-majeur" class="btn_clicable">Ajouter au 5 Majeur ⭐</button>
+        </div>
+      </div>
+    </main>
+    
+    <div id="modal-suppression" style="display: none;">
+        <div class="vignette">
+          <h3 style="color: #ff3333; margin-top: 0;">🚨 Attention !</h3>
+          <p>Es-tu sûr de vouloir virer <strong id="nom-joueur-suppr" style="color: var(--main-orange);"></strong> de ton 5 Majeur ?</p>
+          <div style="display: flex; gap: 15px; margin-top: 25px;">
+            <button id="btn-annuler-suppr" style="flex: 1; padding: 10px; background: #444; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Annuler</button>
+            <button id="btn-confirmer-suppr" style="flex: 1; padding: 10px; background: #ff3333; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Virer le joueur</button>
+          </div>
+        </div>
+      </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
